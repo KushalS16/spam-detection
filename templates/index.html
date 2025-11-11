@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spam SMS/Email Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <h1>Spam SMS / Email Detection</h1>
+  <form method="POST" action="/">
+    <textarea name="text" placeholder="Enter SMS or Email text here" required></textarea>
+    <input type="submit" value="Check Spam" />
+  </form>
+
+  {% if prediction %}
+  <div class="prediction {% if prediction == 'Spam' %}spam{% else %}notspam{% endif %}">
+    Prediction: {{ prediction }}
+  </div>
+  {% endif %}
+</body>
+</html>
